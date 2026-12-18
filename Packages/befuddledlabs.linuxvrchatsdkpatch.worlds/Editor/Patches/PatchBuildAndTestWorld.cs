@@ -67,7 +67,7 @@ namespace BefuddledLabs.LinuxVRChatSdkPatch.Worlds.Editor.Patches
             
             // if launching with steam-run, we need to set the executable to steam-run.
             var launch = useSteamRun ? "steam-run" : launchConfig.ProtonExecutable;
-            var launchArgs = $"{(useSteamRun ? launchConfig.ProtonExecutable + " " : "")}run {executable} {argUrl} {argsRest}";
+            var launchArgs = $"{(useSteamRun ? $"\"{launchConfig.ProtonExecutable}\" " : "")}run \"{executable}\" {argUrl} {argsRest}";
             
             var startInfo = new ProcessStartInfo(launch, launchArgs)
                 // </patch>
